@@ -42,8 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.sites', # Required by social account app to create callback urls for social login
     'allauth', # The core authentication app
     'allauth.account', # Provides user authentication features like login, logout, password reset, and so on
-    'allauth.socialaccount' # Provides login functionality via social accounts 
-    
+    'home',
 ]
 
 # Django Sites Framework
@@ -75,7 +74,10 @@ ROOT_URLCONF = 'boutique_ado.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [
+            os.path.join(BASE_DIR, 'templates'),
+            os.path.join(BASE_DIR, 'templates, allauth'),
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
